@@ -10,6 +10,7 @@ ARG GID=1000
 
 # Install the project into `/app`
 WORKDIR /app
+RUN mkdir -p logs && chmod -R 777 logs
 
 # Install tools
 RUN apt-get update && apt-get install -y --no-install-recommends \
@@ -61,4 +62,4 @@ RUN --mount=type=cache,target=~/.cache/uv \
     uv sync --locked --no-dev --no-group qubex
 
 # Run the application
-CMD ["uv", "run", "python", "src/device_gateway/service.py", "-c", "config/config.yaml", "-l", "config/logging.yaml"]
+CMD [".venv/bin/python", "src/device_gateway/service.py", "-c", "config/config.yaml", "-l", "config/logging.yaml"]
